@@ -13,7 +13,10 @@ jobs:
     steps:
       - name: Fix broken submodule URLs
         run: |
-          git config --global url."https://github.com".insteadOf "https://github.com/KobaltNX/"
+          GH_HOST="https://github.com"
+          OLD_ORG="KobaltNX"
+          NEW_ORG="TelegramMessenger"
+          git config --global url."${GH_HOST}/${NEW_ORG}/".insteadOf "${GH_HOST}/${OLD_ORG}/"
 
       - uses: actions/checkout@v4
         with:
